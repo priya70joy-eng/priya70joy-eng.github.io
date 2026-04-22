@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Access Terminal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="terminal-screen" class="active">
+        <div id="terminal">
+            <div class="terminal-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="title">kali@mahadev: ~</span>
+            </div>
+            <div id="output"></div>
+            <div id="terminal-timer-container" class="hidden">
+                <p>WAIT FOR: <span id="terminal-timer-val">15</span>s</p>
+            </div>
+            <div class="input-line">
+                <span class="prompt">kali@priya:~$</span>
+                <input type="text" id="command-input" autofocus autocomplete="off">
+            </div>
+        </div>
+    </div>
+
+    <!-- Intel Popup -->
+    <div id="intel-popup" class="hidden">
+        <div class="popup-content">
+            <h3>TARGET ACQUIRED</h3>
+            <p><strong>IP:</strong> 192.168.28.9</p>
+            <p><strong>MISSION:</strong> Run enumeration scan to find open services.</p>
+            <p class="command-hint">COMMAND: <code>nmap -sV 192.168.28.9</code></p>
+            <button id="close-popup">ACKNOWLEDGE</button>
+        </div>
+    </div>
+
+    <!-- Final Loading Screen -->
+    <div id="final-loading" class="hidden">
+        <div class="loader">
+            <div class="spinner"></div>
+            <h2>DECRYPTING BIRTHDAY PAYLOAD...</h2>
+            <div class="progress-bar"><div class="progress"></div></div>
+        </div>
+    </div>
+
+    <!-- Celebration Screen -->
+    <div id="celebration-screen" class="hidden">
+        <div class="confetti-container" id="confetti"></div>
+        <div class="card">
+            <h1 class="birthday-title">Happy Birthday Priyabrata(PRBTA)</h1>
+            <div class="photo-frame">                <img src="image/birthday-boy.png" alt="Birthday Boy" id="boy-photo">
+            </div>
+            <div class="message">
+                <p id="type-msg-1"></p>
+                <p class="joke" id="type-joke"></p>
+                <p class="signature" id="type-sig-1"></p>
+            </div>
+            <!-- Phase 2 Entry -->
+            <div id="phase2-container">
+                <p id="phase2-message">Wait, there's more! Incoming mission in <span id="phase2-timer">60</span>s...</p>
+                <button id="phase2-button" class="hidden">ACCEPT NEXT MISSION</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Greeting Screen -->
+    <div id="final-greeting-screen" class="hidden">
+        <div class="heart-container" id="hearts"></div>
+        <div class="card romantic-card">
+            <div class="photo-frame">
+                <img src="image/p7.png" alt="Couple Photo" id="couple-photo">
+            </div>
+            <div class="message romantic-message">
+                <p id="type-romantic-msg"></p>
+            </div>
+            <!-- Phase 3 Entry -->
+            <div id="phase3-container" class="hidden">
+                <p id="phase3-message">Final secret unlocking in <span id="phase3-timer">30</span>s...</p>
+                <button id="phase3-button" class="hidden">OPEN SECRET VAULT</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Celebration Screen -->
+    <div id="video-screen" class="hidden">
+        <div class="heart-container" id="video-hearts"></div>
+        <div class="card romantic-card">
+            <div class="video-frame">
+                <video id="birthday-video" controls>
+                    <source src="vid/p7hug.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="message romantic-message">
+                <p id="type-video-msg"></p>
+                <p id="type-apology-msg" style="font-size: 0.8rem; opacity: 0.8; margin-top: 10px; font-family: sans-serif;"></p>
+            </div>
+            <div class="final-buttons">
+                <button id="click-me-btn">CLICK ME</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tea Popup -->
+    <div id="tea-popup" class="hidden">
+        <div class="popup-content tea-content">
+            <h3 id="tea-question">Motida er dokan e cha Khoabi ??</h3>
+            <div class="tea-buttons">
+                <button id="tea-yes">YES</button>
+                <button id="tea-no">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="shiva-easter-egg" class="hidden">
+        <pre class="trishul-ascii">
+             / \
+            |   |
+         ___|   |___
+        |           |
+        |___     ___|
+            |   |
+            |   |
+            |   |
+            |   |
+            |   |
+            |   |
+        </pre>
+        <div class="thunder-flash"></div>
+    </div>
+
+    <audio id="thunder-sound" src="https://www.soundjay.com/nature/sounds/thunder-7.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
